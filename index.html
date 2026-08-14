@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paws & Care Veterinary Hospital | 24/7 Emergency & Pet Wellness Clinic</title>
+  <meta name="description" content="Compassionate, state-of-the-art veterinary care for dogs, cats, and exotic pets. 24/7 emergency hospital, routine checkups, surgery, dental, and wellness spa." />
+  <meta name="theme-color" content="#0d9488" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+              950: '#042f2e',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- ==========================================
+       TOP EMERGENCY & ANNOUNCEMENT BAR
+  ========================================== -->
+  <div class="bg-slate-900 text-white py-2.5 px-4 text-xs font-medium border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-red-600/90 text-white emergency-pulse">
+          <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> 24/7 Emergency
+        </span>
+        <span class="text-slate-300">Trauma & Immediate Critical Care Hotline: </span>
+        <a href="tel:+18005550199" class="font-bold text-teal-400 hover:text-teal-300 transition-colors flex items-center gap-1">
+          <i class="fa-solid fa-phone"></i> +1 (800) 555-0199
+        </a>
+      </div>
+      <div id="clinicStatusBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700">
+        <!-- JS dynamic status -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       HEADER & MAIN NAVIGATION
+  ========================================== -->
+  <header id="mainHeader" class="sticky top-0 z-40 transition-all duration-300 glass-nav border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-700 to-brand-500 flex items-center justify-center text-white text-xl shadow-md group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-paw"></i>
+        </div>
+        <div>
+          <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-tight">Paws & Care</span>
+          <span class="text-[11px] font-semibold text-brand-600 tracking-wider uppercase block">Veterinary Hospital</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#services" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Services</a>
+        <a href="#triage" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Symptom Checker</a>
+        <a href="#team" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Our Vets</a>
+        <a href="#reviews" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Reviews</a>
+        <a href="#faq" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">FAQ</a>
+        <a href="#contact" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Location & Hours</a>
+      </nav>
+
+      <!-- Right Action CTA (Call, Book & Mobile Toggle) -->
+      <div class="flex items-center gap-2.5">
+        <a href="tel:+18005550199" class="p-2.5 text-slate-700 hover:text-brand-600 bg-slate-100 hover:bg-brand-50 rounded-xl transition-all flex items-center justify-center w-10 h-10" title="Call Hospital">
+          <i class="fa-solid fa-phone text-base"></i>
+        </a>
+
+        <button class="open-booking-btn hidden sm:flex px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-sm shadow-md shadow-brand-500/20 hover:shadow-lg transition-all items-center gap-2">
+          <i class="fa-regular fa-calendar-plus"></i> Book Visit
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-lg flex items-center justify-center transition-colors focus:outline-none" aria-label="Toggle Navigation Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MOBILE MENU OVERLAY DRAWER
+  ========================================== -->
+  <div id="mobileMenuDrawer" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm opacity-0 pointer-events-none hidden transition-opacity duration-300">
+    <div class="drawer-content fixed top-0 right-0 bottom-0 w-4/5 max-w-sm bg-white shadow-2xl p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out">
+      <div>
+        <div class="flex items-center justify-between mb-8 pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center text-base">
+              <i class="fa-solid fa-paw"></i>
+            </div>
+            <span class="font-extrabold text-slate-900 text-lg">Paws & Care</span>
+          </div>
+          <button id="closeMobileMenuBtn" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-col space-y-3">
+          <a href="#services" class="mobile-nav-link text-base font-semibold text-slate-700 hover:text-brand-600 py-2.5 px-2 rounded-xl hover:bg-slate-50 border-b border-slate-100 transition-colors">
+            <i class="fa-solid fa-stethoscope text-brand-600 mr-3 w-5 text-center"></i> Services
+          </a>
+          <a href="#triage" class="mobile-nav-link text-base font-semibold text-slate-700 hover:text-brand-600 py-2.5 px-2 rounded-xl hover:bg-slate-50 border-b border-slate-100 transition-colors">
+            <i class="fa-solid fa-heart-pulse text-red-500 mr-3 w-5 text-center"></i> Symptom Checker
+          </a>
+          <a href="#team" class="mobile-nav-link text-base font-semibold text-slate-700 hover:text-brand-600 py-2.5 px-2 rounded-xl hover:bg-slate-50 border-b border-slate-100 transition-colors">
+            <i class="fa-solid fa-user-doctor text-blue-500 mr-3 w-5 text-center"></i> Our Vets
+          </a>
+          <a href="#reviews" class="mobile-nav-link text-base font-semibold text-slate-700 hover:text-brand-600 py-2.5 px-2 rounded-xl hover:bg-slate-50 border-b border-slate-100 transition-colors">
+            <i class="fa-solid fa-star text-amber-400 mr-3 w-5 text-center"></i> Reviews
+          </a>
+          <a href="#faq" class="mobile-nav-link text-base font-semibold text-slate-700 hover:text-brand-600 py-2.5 px-2 rounded-xl hover:bg-slate-50 border-b border-slate-100 transition-colors">
+            <i class="fa-solid fa-circle-question text-purple-500 mr-3 w-5 text-center"></i> FAQ
+          </a>
+          <a href="#contact" class="mobile-nav-link text-base font-semibold text-slate-700 hover:text-brand-600 py-2.5 px-2 rounded-xl hover:bg-slate-50 transition-colors">
+            <i class="fa-solid fa-clock text-teal-600 mr-3 w-5 text-center"></i> Location & Hours
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-slate-100 space-y-3">
+        <a href="tel:+18005550199" class="w-full py-3.5 bg-red-50 hover:bg-red-100 text-red-600 font-bold rounded-xl text-center text-sm flex items-center justify-center gap-2 transition-colors">
+          <i class="fa-solid fa-phone"></i> Emergency Hotline +1 (800) 555-0199
+        </a>
+        <button class="open-booking-btn w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-center text-sm shadow-md transition-all flex items-center justify-center gap-2">
+          <i class="fa-regular fa-calendar-plus"></i> Book Appointment Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ==========================================
+         HERO SECTION
+    ========================================== -->
+    <section class="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden">
+      <!-- Background Ambient Glow -->
+      <div class="absolute top-0 right-0 -z-10 w-96 h-96 bg-brand-100/60 rounded-full filter blur-3xl opacity-70"></div>
+      <div class="absolute bottom-10 left-10 -z-10 w-80 h-80 bg-teal-100/50 rounded-full filter blur-3xl opacity-50"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Hero Text Content -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold uppercase tracking-wider">
+              <i class="fa-solid fa-shield-heart text-brand-600"></i> Fear-Free Certified Animal Hospital
+            </span>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+              Compassionate Care for Every <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-teal-500">Wag, Purr & Chirp.</span>
+            </h1>
+
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              State-of-the-art veterinary medicine meets gentle, loving hands. From comprehensive preventative checkups to round-the-clock emergency triage, your family pets are cared for like our own.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <button class="open-booking-btn w-full sm:w-auto px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-2xl text-base shadow-lg shadow-brand-500/25 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-calendar-check"></i> Book an Appointment
+              </button>
+              <a href="#triage" class="w-full sm:w-auto px-7 py-4 bg-white hover:bg-slate-100 text-slate-700 font-bold rounded-2xl text-base border border-slate-200 shadow-sm transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-heart-pulse text-red-500"></i> Symptom Checker
+              </a>
+            </div>
+
+            <!-- Social Proof Metrics -->
+            <div class="pt-8 border-t border-slate-200/80 grid grid-cols-3 gap-4 text-center lg:text-left">
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">15,000+</div>
+                <div class="text-xs font-semibold text-slate-500">Pets Treated</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center justify-center lg:justify-start gap-1">
+                  4.9 <i class="fa-solid fa-star text-amber-400 text-lg"></i>
+                </div>
+                <div class="text-xs font-semibold text-slate-500">Google Rating</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">24/7</div>
+                <div class="text-xs font-semibold text-slate-500">Emergency Unit</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Hero Image & Floating Cards -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <!-- Main Hero Image -->
+              <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100">
+                <img src="assets/images/hero.jpg" alt="Veterinarian examining Golden Retriever" class="w-full h-[400px] sm:h-[480px] object-cover hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"></div>
+              </div>
+
+              <!-- Floating Accreditation Card -->
+              <div class="absolute -bottom-6 -left-6 sm:-left-8 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3 animate-float hidden sm:flex">
+                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-award"></i>
+                </div>
+                <div>
+                  <span class="block text-xs font-bold text-slate-400 uppercase">Accredited</span>
+                  <span class="block text-sm font-extrabold text-slate-800">AAHA Hospital 2026</span>
+                </div>
+              </div>
+
+              <!-- Floating Emergency Quick Badge -->
+              <div class="absolute -top-6 -right-6 sm:-right-8 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3 hidden sm:flex">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <div>
+                  <span class="block text-xs font-bold text-emerald-700">Live On Duty</span>
+                  <span class="block text-xs text-slate-500">3 Doctors On Site</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         EMERGENCY FAST-TRACK BANNER
+    ========================================== -->
+    <section class="py-6 bg-gradient-to-r from-red-600 via-red-700 to-red-800 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-4 text-center md:text-left">
+            <div class="w-14 h-14 rounded-2xl bg-white/10 flex-shrink-0 flex items-center justify-center text-2xl border border-white/20 emergency-pulse">
+              <i class="fa-solid fa-kit-medical text-amber-300"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold">Have a Pet Emergency right now?</h3>
+              <p class="text-sm text-red-100">No appointment necessary for acute trauma, toxin ingestion, or severe bleeding. Our ICU team is ready.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+            <a href="tel:+18005550199" class="w-full sm:w-auto px-6 py-3.5 bg-white text-red-700 hover:bg-red-50 font-extrabold rounded-xl shadow-lg text-center transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-phone-volume text-red-600 animate-bounce"></i> Call Emergency +1 (800) 555-0199
+            </a>
+            <a href="#contact" class="w-full sm:w-auto px-6 py-3.5 bg-red-900/60 hover:bg-red-900 text-white font-bold rounded-xl border border-red-400/30 text-center transition-all">
+              <i class="fa-solid fa-location-dot mr-1"></i> Hospital Directions
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         INTERACTIVE SYMPTOM TRIAGE TOOL
+    ========================================== -->
+    <section id="triage" class="py-20 bg-slate-100/70 border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">Interactive Triage Guide</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Pet Symptom Checker</h2>
+          <p class="text-slate-600 text-base">Unsure if your pet needs immediate emergency triage or a routine checkup? Select your pet type and symptom below for clinical guidance.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200/80 max-w-4xl mx-auto">
+          <div class="grid md:grid-cols-2 gap-6 mb-6">
+            
+            <!-- Pet Species Select -->
+            <div>
+              <label for="triageSpecies" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">1. Select Pet Species</label>
+              <div class="relative">
+                <select id="triageSpecies" class="w-full appearance-none bg-slate-50 border border-slate-300 rounded-xl px-4 py-3.5 pr-10 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
+                  <option value="dog" selected>🐶 Dog / Canine</option>
+                  <option value="cat">🐱 Cat / Feline</option>
+                  <option value="exotic">🦜 Bird / Exotic / Small Mammal</option>
+                </select>
+                <div class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500">
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary Symptom Select -->
+            <div>
+              <label for="triageSymptom" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">2. Primary Observed Symptom</label>
+              <div class="relative">
+                <select id="triageSymptom" class="w-full appearance-none bg-slate-50 border border-slate-300 rounded-xl px-4 py-3.5 pr-10 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
+                  <option value="lethargy" selected>Lethargy / Loss of Appetite</option>
+                  <option value="vomiting">Vomiting / Diarrhea / Retching</option>
+                  <option value="breathing">Difficulty Breathing / Gasping</option>
+                  <option value="limping">Sudden Limping / Joint Stiffness</option>
+                </select>
+                <div class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500">
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="text-center mb-6">
+            <button id="runTriageBtn" class="w-full sm:w-auto px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 mx-auto">
+              <i class="fa-solid fa-stethoscope text-teal-400"></i> Evaluate Symptoms & Get Recommendation
+            </button>
+          </div>
+
+          <!-- Dynamic Result Box -->
+          <div id="triageResultCard" class="hidden transition-all duration-500">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SERVICES SHOWCASE (FILTERABLE)
+    ========================================== -->
+    <section id="services" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">Complete Care Suite</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Our Medical & Wellness Services</h2>
+          <p class="text-slate-600 text-base">From preventative wellness plans to high-complexity surgeries and luxury spa grooming, we offer full-spectrum animal healthcare.</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
+          <button data-category="all" class="service-filter-btn active px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-600 text-white shadow-md transition-all">
+            All Services
+          </button>
+          <button data-category="preventive" class="service-filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+            Preventive & Wellness
+          </button>
+          <button data-category="surgery" class="service-filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+            Surgery & Diagnostics
+          </button>
+          <button data-category="dental" class="service-filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+            Dental Surgery
+          </button>
+          <button data-category="spa" class="service-filter-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+            Grooming & Spa
+          </button>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- Card 1: Preventive Care -->
+            <div class="service-card group bg-slate-50 rounded-3xl p-6 border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all duration-300" data-category="preventive">
+              <div class="w-14 h-14 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-syringe"></i>
+              </div>
+              <span class="text-xs font-bold text-brand-600 uppercase tracking-wider block mb-1">Preventive</span>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Wellness & Core Vaccines</h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">Annual nose-to-tail physical exams, customized core vaccinations, heartworm screening, and parasite protection.</p>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200/80">
+                <span class="inline-flex items-center text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check text-xs mr-1"></i> Routine Care</span>
+                <button class="open-booking-btn text-xs font-bold text-brand-600 hover:text-brand-800 flex items-center gap-1" data-service="Comprehensive Wellness Checkup">
+                  Book Service <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2: Surgery -->
+            <div class="service-card group bg-slate-50 rounded-3xl p-6 border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all duration-300" data-category="surgery">
+              <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-user-doctor"></i>
+              </div>
+              <span class="text-xs font-bold text-blue-600 uppercase tracking-wider block mb-1">Surgical Suite</span>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Soft-Tissue & Spay/Neuter</h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">State-of-the-art sterile operating room with advanced vital sign monitoring, blood pressure, and safe gas anesthesia.</p>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200/80">
+                <span class="inline-flex items-center text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check text-xs mr-1"></i> Surgical Suite</span>
+                <button class="open-booking-btn text-xs font-bold text-brand-600 hover:text-brand-800 flex items-center gap-1" data-service="Surgical Consultation & Spay/Neuter">
+                  Book Service <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 3: Diagnostics -->
+            <div class="service-card group bg-slate-50 rounded-3xl p-6 border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all duration-300" data-category="surgery">
+              <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-x-ray"></i>
+              </div>
+              <span class="text-xs font-bold text-teal-600 uppercase tracking-wider block mb-1">Diagnostics</span>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Digital X-Ray & Ultrasound</h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">In-house laboratory, high-resolution digital radiography, cardiac echocardiograms, and rapid bloodwork results within 20 mins.</p>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200/80">
+                <span class="inline-flex items-center text-xs font-bold text-teal-600 bg-teal-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check text-xs mr-1"></i> Advanced Imaging</span>
+                <button class="open-booking-btn text-xs font-bold text-brand-600 hover:text-brand-800 flex items-center gap-1" data-service="Digital Radiography & Ultrasound">
+                  Book Service <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 4: Dental -->
+            <div class="service-card group bg-slate-50 rounded-3xl p-6 border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all duration-300" data-category="dental">
+              <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-tooth"></i>
+              </div>
+              <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1">Dentistry</span>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Dental Scaling & Polishing</h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">Ultrasonic plaque removal, sub-gingival cleaning, dental X-rays, and tooth extraction under full monitoring.</p>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200/80">
+                <span class="inline-flex items-center text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check text-xs mr-1"></i> Dental Care</span>
+                <button class="open-booking-btn text-xs font-bold text-brand-600 hover:text-brand-800 flex items-center gap-1" data-service="Dental Cleaning & Scaling">
+                  Book Service <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 5: Spa & Grooming -->
+            <div class="service-card group bg-slate-50 rounded-3xl p-6 border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all duration-300" data-category="spa">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-shower"></i>
+              </div>
+              <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider block mb-1">Grooming</span>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Gentle Spa & Hydrotherapy</h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">Medicated oatmeal baths, coat styling, ear flush, paw pad trimming, and soothing skin allergy rinses.</p>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200/80">
+                <span class="inline-flex items-center text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check text-xs mr-1"></i> Spa & Hydro</span>
+                <button class="open-booking-btn text-xs font-bold text-brand-600 hover:text-brand-800 flex items-center gap-1" data-service="Pet Spa & Medicated Grooming">
+                  Book Service <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 6: Exotic Pets -->
+            <div class="service-card group bg-slate-50 rounded-3xl p-6 border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all duration-300" data-category="preventive">
+              <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-dove"></i>
+              </div>
+              <span class="text-xs font-bold text-purple-600 uppercase tracking-wider block mb-1">Avian & Exotics</span>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Avian & Exotic Pet Medicine</h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">Specialized husbandry guidance, beak/wing trim, GI stasis management for rabbits, and avian health panels.</p>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200/80">
+                <span class="inline-flex items-center text-xs font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check text-xs mr-1"></i> Exotic Care</span>
+                <button class="open-booking-btn text-xs font-bold text-brand-600 hover:text-brand-800 flex items-center gap-1" data-service="Exotic Pet Consultation">
+                  Book Service <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VETERINARY TEAM SECTION
+    ========================================== -->
+    <section id="team" class="py-20 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">Expert Caregivers</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Meet Our Experienced Veterinary Doctors</h2>
+          <p class="text-slate-600 text-base">Our board-certified doctors bring decades of combined clinical excellence and genuine love for animals.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          
+          <!-- Doctor 1 -->
+          <div class="bg-white rounded-3xl p-6 shadow-lg border border-slate-200 hover:-translate-y-1 transition-transform flex flex-col justify-between">
+            <div>
+              <div class="relative mb-6 rounded-2xl overflow-hidden aspect-square border border-slate-100">
+                <img src="assets/images/doctor1.jpg" alt="Dr. Sarah Jenkins" class="w-full h-full object-cover" />
+                <span class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md text-slate-800 text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                  14+ Yrs Exp
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Dr. Sarah Jenkins, DVM</h3>
+              <p class="text-xs font-bold text-brand-600 uppercase mb-3">Chief Medical Officer & Surgeon</p>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">Graduated from Cornell University. Specializes in soft-tissue surgery, cardiology, and complex geriatric pet care.</p>
+            </div>
+            <button class="view-doctor-btn w-full py-3 bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 font-bold rounded-xl text-xs transition-colors" data-doctor-id="1">
+              View Bio & Clinical Specialties
+            </button>
+          </div>
+
+          <!-- Doctor 2 -->
+          <div class="bg-white rounded-3xl p-6 shadow-lg border border-slate-200 hover:-translate-y-1 transition-transform flex flex-col justify-between">
+            <div>
+              <div class="relative mb-6 rounded-2xl overflow-hidden aspect-square border border-slate-100">
+                <img src="assets/images/doctor2.jpg" alt="Dr. Marcus Vance" class="w-full h-full object-cover" />
+                <span class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md text-slate-800 text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                  10+ Yrs Exp
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Dr. Marcus Vance, DVM</h3>
+              <p class="text-xs font-bold text-brand-600 uppercase mb-3">Feline Specialist & ER Director</p>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">Fear-Free Certified practitioner. Expert in feline internal medicine, critical trauma triage, and pet nutrition.</p>
+            </div>
+            <button class="view-doctor-btn w-full py-3 bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 font-bold rounded-xl text-xs transition-colors" data-doctor-id="2">
+              View Bio & Clinical Specialties
+            </button>
+          </div>
+
+          <!-- Doctor 3 -->
+          <div class="bg-white rounded-3xl p-6 shadow-lg border border-slate-200 hover:-translate-y-1 transition-transform flex flex-col justify-between">
+            <div>
+              <div class="relative mb-6 rounded-2xl overflow-hidden aspect-square border border-slate-100">
+                <img src="assets/images/doctor3.jpg" alt="Dr. Elena Chen" class="w-full h-full object-cover" />
+                <span class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md text-slate-800 text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                  12+ Yrs Exp
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Dr. Elena Chen, DVM</h3>
+              <p class="text-xs font-bold text-brand-600 uppercase mb-3">Dental & Orthopedic Specialist</p>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">Board-certified in veterinary dental surgery and joint repair. Leads our minimally invasive arthroscopy suite.</p>
+            </div>
+            <button class="view-doctor-btn w-full py-3 bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 font-bold rounded-xl text-xs transition-colors" data-doctor-id="3">
+              View Bio & Clinical Specialties
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PATIENT REVIEWS & TESTIMONIALS
+    ========================================== -->
+    <section id="reviews" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">Client Stories</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Trusted by Over 15,000 Pet Parents</h2>
+          <p class="text-slate-600 text-base">Here is what pet owners have to say about their experience at Paws & Care Veterinary Hospital.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          
+          <!-- Review 1 -->
+          <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex text-amber-400 gap-1 mb-4 text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-slate-700 text-sm leading-relaxed italic mb-6">
+                "When my Golden Retriever Cooper swallowed a toy on a Sunday evening, Dr. Vance and the 24/7 ER team saved his life. They kept us calm, did emergency surgery, and Cooper was wagging his tail next morning!"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+              <div class="w-10 h-10 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center text-sm">
+                MR
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Michael Reynolds</h4>
+                <p class="text-xs text-slate-500">Pet Parent to Cooper (Golden Retriever)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex text-amber-400 gap-1 mb-4 text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-slate-700 text-sm leading-relaxed italic mb-6">
+                "My rescue cat Cleo is extremely anxious around vets. Dr. Jenkins used Fear-Free handling techniques with quiet voices and gentle blankets. Cleo didn't hiss once! Best clinic in town."
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+              <div class="w-10 h-10 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center text-sm">
+                SL
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Sophia Martinez</h4>
+                <p class="text-xs text-slate-500">Pet Parent to Cleo (Calico Cat)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex text-amber-400 gap-1 mb-4 text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-slate-700 text-sm leading-relaxed italic mb-6">
+                "Finding an exotic vet who understands parrots is so hard. Dr. Chen did a thorough checkup on my Macaw, gave great dietary tips, and answered all my questions without rushing."
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+              <div class="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm">
+                DK
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">David & Amanda K.</h4>
+                <p class="text-xs text-slate-500">Pet Parent to Blue (Scarlet Macaw)</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         FAQ ACCORDION
+    ========================================== -->
+    <section id="faq" class="py-20 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">Got Questions?</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-4">
+          
+          <!-- Item 1 -->
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <button class="faq-question w-full p-6 text-left font-bold text-slate-900 flex justify-between items-center gap-4 hover:bg-slate-50 transition-colors">
+              <span>What should I bring to my pet's first appointment?</span>
+              <i class="faq-icon fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-6 pb-6 text-slate-600 text-sm leading-relaxed">
+              Please bring any prior medical records or vaccination history, a list of current medications or foods, and keep dogs on a leash and cats/small animals in a secure carrier.
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <button class="faq-question w-full p-6 text-left font-bold text-slate-900 flex justify-between items-center gap-4 hover:bg-slate-50 transition-colors">
+              <span>Do you accept pet insurance or offer payment plans?</span>
+              <i class="faq-icon fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-6 pb-6 text-slate-600 text-sm leading-relaxed">
+              Yes! We accept all major pet health insurance providers (Trupanion, Nationwide, Healthy Paws, etc.) and provide direct claim submission. We also partner with CareCredit and Scratchpay for low-interest monthly financing options.
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <button class="faq-question w-full p-6 text-left font-bold text-slate-900 flex justify-between items-center gap-4 hover:bg-slate-50 transition-colors">
+              <span>What makes Fear-Free Certified care different?</span>
+              <i class="faq-icon fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-6 pb-6 text-slate-600 text-sm leading-relaxed">
+              Fear-Free care utilizes specialized room scents (calming pheromones), non-slip exam tables, gentle restraint techniques, and delicious treats so your pet looks forward to visiting the vet instead of feeling anxious!
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <button class="faq-question w-full p-6 text-left font-bold text-slate-900 flex justify-between items-center gap-4 hover:bg-slate-50 transition-colors">
+              <span>How does the 24/7 Emergency Triage work?</span>
+              <i class="faq-icon fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-6 pb-6 text-slate-600 text-sm leading-relaxed">
+              Our emergency room is staffed by doctors and ICU vet nurses 365 days a year. If your pet suffers sudden trauma, acute respiratory distress, or poisoning, simply bring them directly to our hospital. Calling ahead allows us to prep the oxygen chamber or surgical bay before you arrive.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         LOCATION, HOURS & CONTACT FORM
+    ========================================== -->
+    <section id="contact" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid lg:grid-cols-12 gap-12">
+          
+          <!-- Hours & Location Info -->
+          <div class="lg:col-span-5 space-y-8">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">Visit Us</span>
+              <h2 class="text-3xl font-extrabold text-slate-900 mt-3 mb-4">Location & Operating Hours</h2>
+              <p class="text-slate-600 text-sm leading-relaxed">Located conveniently off Grand Avenue with dedicated pet parking and spacious outdoor relief zones.</p>
+            </div>
+
+            <!-- Hours Table -->
+            <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-3 text-xs sm:text-sm">
+              <div class="flex justify-between pb-2 border-b border-slate-200">
+                <span class="font-semibold text-slate-700">Monday - Friday:</span>
+                <span class="font-bold text-slate-900">8:00 AM - 8:00 PM</span>
+              </div>
+              <div class="flex justify-between pb-2 border-b border-slate-200">
+                <span class="font-semibold text-slate-700">Saturday:</span>
+                <span class="font-bold text-slate-900">8:00 AM - 6:00 PM</span>
+              </div>
+              <div class="flex justify-between pb-2 border-b border-slate-200">
+                <span class="font-semibold text-slate-700">Sunday:</span>
+                <span class="font-bold text-slate-900">9:00 AM - 5:00 PM</span>
+              </div>
+              <div class="flex justify-between text-red-600 pt-1 font-bold">
+                <span>Emergency ICU Unit:</span>
+                <span>OPEN 24 HOURS / 365 DAYS</span>
+              </div>
+            </div>
+
+            <!-- Contact Badges -->
+            <div class="space-y-4 text-sm">
+              <div class="flex items-center gap-4 p-4 rounded-2xl bg-brand-50 border border-brand-100">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center flex-shrink-0 text-lg">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <span class="block text-xs font-bold text-slate-400 uppercase">Hospital Address</span>
+                  <span class="block font-bold text-slate-900">742 Evergreen Terrace, Suite 100</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="w-10 h-10 rounded-xl bg-slate-800 text-white flex items-center justify-center flex-shrink-0 text-lg">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <span class="block text-xs font-bold text-slate-400 uppercase">General Inquiries</span>
+                  <span class="block font-bold text-slate-900">care@pawsandcarevet.com</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Quick Message Form -->
+          <div class="lg:col-span-7 bg-slate-50 p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-lg">
+            <h3 class="text-2xl font-bold text-slate-900 mb-2">Send Us a Quick Message</h3>
+            <p class="text-slate-600 text-sm mb-6">Have questions regarding prescription refills, medical records, or non-urgent queries?</p>
+
+            <form id="mainContactForm" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Your Full Name *</label>
+                  <input type="text" required placeholder="John Doe" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone Number *</label>
+                  <input type="tel" required placeholder="+1 (800) 555-0123" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email Address</label>
+                  <input type="email" placeholder="john@example.com" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pet Species & Name</label>
+                  <input type="text" placeholder="Dog - Bella" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Message / Question *</label>
+                <textarea required rows="4" placeholder="How can our veterinary team assist you today?" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-sm shadow-md transition-all">
+                Send Message to Hospital Staff
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       INTERACTIVE BOOKING MODAL WIZARD
+  ========================================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm modal-backdrop modal-hidden">
+    <div class="modal-box bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      
+      <!-- Modal Close Button -->
+      <button id="closeBookingModalBtn" class="absolute top-6 right-6 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-all">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="modalBodyContent">
+        <!-- Header -->
+        <div class="mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">Online Reservation</span>
+          <h3 class="text-2xl font-extrabold text-slate-900 mt-2">Book Veterinary Appointment</h3>
+        </div>
+
+        <!-- Step Indicators -->
+        <div class="flex items-center justify-between mb-8 pb-6 border-b border-slate-200">
+          <div class="flex flex-col items-center">
+            <div id="stepIndicator1" class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-md">1</div>
+            <span class="text-[11px] font-semibold text-slate-500 mt-1">Pet Info</span>
+          </div>
+          <div class="flex-1 h-0.5 bg-slate-200 mx-2"></div>
+          <div class="flex flex-col items-center">
+            <div id="stepIndicator2" class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">2</div>
+            <span class="text-[11px] font-semibold text-slate-500 mt-1">Service</span>
+          </div>
+          <div class="flex-1 h-0.5 bg-slate-200 mx-2"></div>
+          <div class="flex flex-col items-center">
+            <div id="stepIndicator3" class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">3</div>
+            <span class="text-[11px] font-semibold text-slate-500 mt-1">Date & Time</span>
+          </div>
+          <div class="flex-1 h-0.5 bg-slate-200 mx-2"></div>
+          <div class="flex flex-col items-center">
+            <div id="stepIndicator4" class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">4</div>
+            <span class="text-[11px] font-semibold text-slate-500 mt-1">Confirm</span>
+          </div>
+        </div>
+
+        <!-- Form Panes -->
+        <form id="bookingWizardForm" onsubmit="event.preventDefault();">
+          
+          <!-- STEP 1: PET INFO -->
+          <div id="stepPane1" class="space-y-4">
+            <h4 class="text-base font-bold text-slate-800 mb-2">Step 1: Tell Us About Your Pet</h4>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pet Name *</label>
+                <input id="bookingPetName" type="text" required placeholder="e.g. Max or Luna" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Species *</label>
+                <select id="bookingSpecies" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500">
+                  <option value="Canine (Dog)">Dog / Canine</option>
+                  <option value="Feline (Cat)">Cat / Feline</option>
+                  <option value="Avian (Bird)">Bird / Avian</option>
+                  <option value="Exotic Mammal">Rabbit / Ferret / Guinea Pig</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Breed (Optional)</label>
+                <input id="bookingBreed" type="text" placeholder="e.g. Golden Retriever" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Age / Birth Year</label>
+                <input id="bookingAge" type="text" placeholder="e.g. 3 years" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: SERVICE & VET -->
+          <div id="stepPane2" class="space-y-4 hidden">
+            <h4 class="text-base font-bold text-slate-800 mb-2">Step 2: Select Service & Doctor</h4>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Required Service *</label>
+              <select id="bookingServiceSelect" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500">
+                <option value="Comprehensive Wellness Checkup">Comprehensive Wellness Checkup</option>
+                <option value="Vaccination Booster Package">Vaccination Booster Package</option>
+                <option value="Surgical Consultation & Spay/Neuter">Surgical Consultation & Spay/Neuter</option>
+                <option value="Dental Cleaning & Scaling">Dental Cleaning & Scaling</option>
+                <option value="Digital Radiography & Ultrasound">Digital Radiography & Ultrasound</option>
+                <option value="Pet Spa & Medicated Grooming">Pet Spa & Medicated Grooming</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Preferred Doctor</label>
+              <select id="bookingDoctorSelect" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500">
+                <option value="First Available Specialist">First Available Doctor (Fastest Slot)</option>
+                <option value="Dr. Sarah Jenkins (Chief Medical Officer)">Dr. Sarah Jenkins (Surgery & Wellness)</option>
+                <option value="Dr. Marcus Vance (Feline & ER Director)">Dr. Marcus Vance (Feline & ER)</option>
+                <option value="Dr. Elena Chen (Dental Specialist)">Dr. Elena Chen (Dentistry & Orthopedics)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- STEP 3: DATE & TIME -->
+          <div id="stepPane3" class="space-y-4 hidden">
+            <h4 class="text-base font-bold text-slate-800 mb-2">Step 3: Schedule Date & Preferred Time</h4>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Preferred Date *</label>
+                <input id="bookingDate" type="date" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Preferred Time Slot *</label>
+                <select id="bookingTime" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500">
+                  <option value="Morning (9:00 AM - 11:30 AM)">Morning (9:00 AM - 11:30 AM)</option>
+                  <option value="Early Afternoon (12:00 PM - 3:00 PM)">Early Afternoon (12:00 PM - 3:00 PM)</option>
+                  <option value="Late Afternoon (3:30 PM - 6:00 PM)">Late Afternoon (3:30 PM - 6:00 PM)</option>
+                  <option value="Evening (6:30 PM - 7:30 PM)">Evening (6:30 PM - 7:30 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Notes / Symptoms for the Doctor</label>
+              <textarea id="bookingNotes" rows="3" placeholder="Describe any current symptoms, dietary habits, or specific concerns..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500"></textarea>
+            </div>
+          </div>
+
+          <!-- STEP 4: CONTACT & CONFIRMATION -->
+          <div id="stepPane4" class="space-y-4 hidden">
+            <h4 class="text-base font-bold text-slate-800 mb-2">Step 4: Owner Contact & Review</h4>
+            <div id="bookingSummaryBox" class="mb-4">
+              <!-- Rendered dynamically by JS -->
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Your Full Name *</label>
+                <input id="bookingOwnerName" type="text" required placeholder="Jane Smith" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone Number (For SMS Confirmation) *</label>
+                <input id="bookingPhone" type="tel" required placeholder="+1 (800) 555-0123" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email Address</label>
+              <input id="bookingEmail" type="email" placeholder="jane@example.com" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500" />
+            </div>
+          </div>
+
+          <!-- Navigation Footer Buttons -->
+          <div class="flex items-center justify-between pt-6 border-t border-slate-200 mt-6">
+            <button id="prevStepBtn" type="button" class="hidden px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm transition-colors">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Back
+            </button>
+            <button id="nextStepBtn" type="button" class="ml-auto px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-sm shadow-md transition-all">
+              Next Step <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================
+       FOOTER
+  ========================================== -->
+  <footer class="bg-slate-900 text-slate-400 pt-16 pb-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+        
+        <!-- Brand Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center text-lg">
+              <i class="fa-solid fa-paw"></i>
+            </div>
+            <span class="text-xl font-extrabold text-white">Paws & Care</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+            Paws & Care Veterinary Hospital provides premier medical, surgical, emergency, and preventative care for pets with compassion and cutting-edge medicine.
+          </p>
+          <div class="flex items-center gap-3 text-slate-400 text-base pt-2">
+            <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#services" class="hover:text-brand-400 transition-colors">Our Services</a></li>
+            <li><a href="#triage" class="hover:text-brand-400 transition-colors">Symptom Checker</a></li>
+            <li><a href="#team" class="hover:text-brand-400 transition-colors">Veterinary Doctors</a></li>
+            <li><a href="#reviews" class="hover:text-brand-400 transition-colors">Client Reviews</a></li>
+            <li><a href="#faq" class="hover:text-brand-400 transition-colors">Help & FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Emergency Hotline -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Emergency & ICU</h4>
+          <ul class="space-y-2 text-xs">
+            <li class="text-red-400 font-bold flex items-center gap-1.5"><i class="fa-solid fa-phone"></i> +1 (800) 555-0199</li>
+            <li class="text-slate-400">24/7 Trauma Triage</li>
+            <li class="text-slate-400">742 Evergreen Terrace</li>
+            <li class="text-slate-400">Suite 100, Cityville</li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Pet Care Tips Newsletter</h4>
+          <p class="text-xs text-slate-400 mb-3">Subscribe for seasonal pet safety advice & care guides.</p>
+          <form id="newsletterForm" class="space-y-2">
+            <input type="email" required placeholder="Enter your email" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs transition-colors">
+              Subscribe Free
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div>&copy; 2026 Paws & Care Veterinary Hospital. All rights reserved.</div>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-slate-300">Privacy Policy</a>
+          <a href="#" class="hover:text-slate-300">Terms of Service</a>
+          <a href="#" class="hover:text-slate-300">AAHA Accreditation</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+</html>
